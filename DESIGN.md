@@ -13,3 +13,7 @@ A [arquitetura](docs/r0/arquitetura.md) explica as restrições.
 [Ilha Lume](docs/r0/plano.md) é um executável independente. ArenaStep recebe dois eixos já resolvidos e atualiza uma posição com oito bits fracionários. A velocidade é 256 por eixo cardinal ou 181 por eixo diagonal. Cada eixo é limitado separadamente para permitir deslizamento.
 
 Uma futura cena do Emerald poderá chamar ArenaStep uma vez por quadro com as teclas mantidas. O adaptador da demonstração controla o vídeo, OAM e timer 0 diretamente e reserva o início da EWRAM. Ele deve ser substituído pelos serviços do motor na integração. Nenhuma mudança de save ou de campanha foi autorizada.
+
+## R2 experimental
+
+O duelo usa o mesmo ArenaStep e resolve a colisão de corpos 16 × 16 por eixo. A onda de contato fica centrada no atacante. O alcance entre centros é de 30 px. O jogador se compromete por 9 quadros de preparação e 5 de execução. Pode se mover durante os 23 de recuperação. O rival avisa por 28 quadros, executa por 5 e recupera por 52, recuando e alternando o flanco. Cada golpe tira um dos cinco pontos de vida uma única vez. Ambos os contatos são apurados antes do deslocamento por impacto, inclusive em caso de empate.

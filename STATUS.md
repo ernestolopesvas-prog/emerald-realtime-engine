@@ -1,12 +1,20 @@
+# R2 experimental • Ilha Lume • 13/12/2026
+
+**Duelo pronto para avaliação no mGBA.** Base projeto-r1 (`32e372c`), branch `experiment/r2`, tag `projeto-r2`. [Download](https://github.com/ernestolopesvas-prog/emerald-realtime-engine/releases/tag/projeto-r2) e [controles e reprodução](SETUP.md#ilha-lume).
+
+- Testes em C aprovados para bloqueio, deslizamento, fases, alcance de 30 px, dano único e empate. Movimento da R1 inalterado.
+- mGBA 0.10.5 aprovado em 18.059 quadros monitorados após aquecimento, sem perdas. Pico de 11.800 ciclos no trecho medido, última linha 169. Treino com oito direções, limites, 20 entradas e três repetições de 3.600 passos. No duelo, esquiva sem dano, derrota por inação, vitória com cinco acertos e 1 HP restante, além de 20 reinícios sob pressão. Textos finais corrigidos após inspeção das capturas.
+- Até 14 objetos simultâneos, 8.064 bytes de tiles OBJ e 60 bytes de telemetria em EWRAM. Sem alocação dinâmica no alvo. SHA-256 de duelo.gba `6d4bf1627d27baa2a5b12fda633e552cf7931dbbcb662312a199f952f627ed47`.
+- Próxima ação sugerida ao diretor criativo — avaliar o tempo da esquiva e o ritmo do rival. Hardware físico e integração com Emerald não testados. Sem projéteis. R3 não iniciada.
+
 # R1 experimental • Ilha Lume • 13/12/2026
 
-**Demonstração independente pronta para homologação.** A autorização após a R0.3 permite testar a arena sem concluir a validação do Emerald. Branch `experiment/r1`, checkpoint `projeto-r1`. A main permanece na R0.3.
+**R1 homologada.** A autorização após a R0.3 permite testar a arena sem concluir a validação do Emerald. Branch `experiment/r1`, checkpoint `projeto-r1`. A main permanece na R0.3.
 
 - A ou Start entra, direcional move, Select recentraliza e B retorna ao menu. [Compilação e teste](SETUP.md#ilha-lume). SHA-256 de lume.gba `771d9d0c446e4bb13a9bd78be123b683f66c63d7b5d30e0d61c8e9bd6d9144b8`.
 - mGBA 0.10.5 aprovado. Oito direções verificadas quadro a quadro por 300 passos, incluindo o passo 40, limites, cantos, deslizamento, soltura e opostos. Vinte ciclos de entrada e saída e reinício por Select. Três sequências de 3.600 quadros com posições idênticas. Capturas do menu, centro e diagonal inspecionadas.
 - Após 15 quadros de aquecimento, 13.313 quadros monitorados sem perda. Pico medido de 804 ciclos entre as leituras do timer na atualização, excluindo espera e carga inicial. Última linha observada 160. Um sprite 16 × 16, zero tarefas ou alocações dinâmicas, 24 bytes de telemetria em EWRAM. Carga de 76.800 bytes de fundos, 384 de sprite e 544 de paletas. Por quadro, 6 bytes de OAM e seleção de página.
 - Hardware físico não testado. No Emerald ficam pendentes compilação e SHA-1 original, variantes ligada e desligada, boot, encontros selvagens e de treinador, retorno ao mapa, campanha, equipe, save e falta de sprites. Sem alterações no jogo.
-- Próxima ação sugerida ao diretor criativo — avaliar a movimentação no mGBA. R2 não iniciada.
 
 # R0.3 • 13/12/2026
 

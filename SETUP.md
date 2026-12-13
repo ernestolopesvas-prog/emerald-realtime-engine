@@ -30,13 +30,13 @@ O bundle incremental exige a base exata indicada em STATUS.md. Em um checkout de
 
 ## Ilha Lume
 
-Use o mesmo AGBCC absoluto e as dependências da sonda, além de Python 3 com Pillow e ImageMagick (convert). Na raiz da branch experiment/r1, execute em Bash:
+Use o mesmo AGBCC absoluto e as dependências da sonda, além de Python 3 com Pillow e ImageMagick (convert). Na raiz da branch experiment/r2, execute em Bash:
 
 ```bash
 src=$PWD/arena
 out=$(mktemp -d)
-(cd "$out" && sh "$src/build.sh" lume.gba && sh "$src/check.sh" lume.gba)
+(cd "$out" && sh "$src/build.sh" duelo.gba && sh "$src/check.sh" duelo.gba)
 echo "$out"
 ```
 
-A pasta contém lume.gba e as capturas menu.png, arena.png e diagonal.png. Abra a demonstração no mGBA com inicialização direta, sem BIOS externa. O cabeçalho omite o logotipo proprietário e não atende à verificação de um cartucho na BIOS original. Use A ou Start para entrar, direcional para mover, Select para reiniciar e B para sair.
+A pasta contém duelo.gba e as capturas do menu, treino, diagonal, aviso, golpe, vitória e derrota. Abra a demonstração no mGBA com inicialização direta, sem BIOS externa. O cabeçalho omite o logotipo proprietário e não atende à verificação de um cartucho na BIOS original. A ou Start abre o duelo. L abre o treino. Use o direcional para mover, A para atacar ou repetir após o resultado, Select para reiniciar e B para sair.
