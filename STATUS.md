@@ -1,11 +1,19 @@
+# R3 • Viabilidade e integração antecipada • 13/12/2026
+
+**Interface validada em isolamento.** A R2 foi homologada pelo diretor. Partida de projeto-r2 (`0a4396e`), branch `experiment/r3`, checkpoint `projeto-r3`. [Decisões, fontes e testes](docs/r3/README.md).
+
+- Sonda ARM aprovada com cabeçalhos de duas revisões de pokeemerald e callbacks simulados. A R2 permanece byte a byte idêntica na recompilação local. Testes públicos do Arena e Lab e reprodução de estado pelo driver externo aprovados.
+- [GitHub Actions](https://github.com/ernestolopesvas-prog/emerald-realtime-engine/actions/runs/49163701108) compilou agbcc e passou nas sondas e na regressão da R2 no Debian. O driver do Lab foi testado localmente.
+- Nenhum patch aplicado ao jogo. Compilação integral, SHA-1, encontros, retorno ao mapa e regressões da campanha continuam pendentes. A próxima decisão é avaliar a prova antes de autorizar qualquer alteração no motor. R4 não iniciada.
+
 # R2 experimental • Ilha Lume • 13/12/2026
 
-**Duelo pronto para avaliação no mGBA.** Base projeto-r1 (`32e372c`), branch `experiment/r2`, tag `projeto-r2`. [Download](https://github.com/ernestolopesvas-prog/emerald-realtime-engine/releases/tag/projeto-r2) e [controles e reprodução](SETUP.md#ilha-lume).
+**R2 homologada.** Base projeto-r1 (`32e372c`), branch `experiment/r2`, tag `projeto-r2`. [Download](https://github.com/ernestolopesvas-prog/emerald-realtime-engine/releases/tag/projeto-r2) e [controles e reprodução](SETUP.md#ilha-lume).
 
 - Testes em C aprovados para bloqueio, deslizamento, fases, alcance de 30 px, dano único e empate. Movimento da R1 inalterado.
 - mGBA 0.10.5 aprovado em 18.059 quadros monitorados após aquecimento, sem perdas. Pico de 11.800 ciclos no trecho medido, última linha 169. Treino com oito direções, limites, 20 entradas e três repetições de 3.600 passos. No duelo, esquiva sem dano, derrota por inação, vitória com cinco acertos e 1 HP restante, além de 20 reinícios sob pressão. Textos finais corrigidos após inspeção das capturas.
 - Até 14 objetos simultâneos, 8.064 bytes de tiles OBJ e 60 bytes de telemetria em EWRAM. Sem alocação dinâmica no alvo. SHA-256 de duelo.gba `6d4bf1627d27baa2a5b12fda633e552cf7931dbbcb662312a199f952f627ed47`.
-- Próxima ação sugerida ao diretor criativo — avaliar o tempo da esquiva e o ritmo do rival. Hardware físico e integração com Emerald não testados. Sem projéteis. R3 não iniciada.
+- Próxima ação sugerida ao diretor criativo — avaliar o tempo da esquiva e o ritmo do rival. Hardware físico e integração com Emerald não testados. Sem projéteis. Registro anterior à R3.
 
 # R1 experimental • Ilha Lume • 13/12/2026
 

@@ -17,3 +17,7 @@ Uma futura cena do Emerald poderá chamar ArenaStep uma vez por quadro com as te
 ## R2 experimental
 
 O duelo usa o mesmo ArenaStep e resolve a colisão de corpos 16 × 16 por eixo. A onda de contato fica centrada no atacante. O alcance entre centros é de 30 px. O jogador se compromete por 9 quadros de preparação e 5 de execução. Pode se mover durante os 23 de recuperação. O rival avisa por 28 quadros, executa por 5 e recupera por 52, recuando e alternando o flanco. Cada golpe tira um dos cinco pontos de vida uma única vez. Ambos os contatos são apurados antes do deslocamento por impacto, inclusive em caso de empate.
+
+## R3 • Prova de interface
+
+Manter o núcleo da R2 independente. Testar os tipos e entradas de pokeemerald numa cena simulada, sem trocar callbacks do jogo. Usar o driver do Lab como opção externa. Preservar a base auditada e o caminho clássico. Os [resultados e limites](docs/r3/README.md) fundamentam a decisão de não aplicar os patches externos.

@@ -2,7 +2,7 @@
 
 - Comece por STATUS.md e DESIGN.md. Atualize o estado e a próxima tarefa ao encerrar a revisão. Mantenha decisões em DESIGN.md e evidências em docs/r0. Confirme branch, tags e destino antes de publicar. Nunca envie o histórico da base de terceiros ao repositório independente.
 - Trabalhe em português com o diretor criativo. Execute as tarefas técnicas autorizadas sem exigir edição manual de código. Peça intervenção para autorização, acesso ou decisão criativa indispensável.
-- Execute apenas a revisão autorizada. A R0.3 foi homologada e a R1 independente autorizada. R1 homologada e R2 independente autorizada. Integração e R3 exigem autorização própria. Consulte docs/r0 antes de planejar alterações.
+- Execute apenas a revisão autorizada. A R0.3 foi homologada e a R1 independente autorizada. R1 e R2 homologadas. A R3 autoriza apenas a prova isolada. Alterações no jogo e R4 exigem autorização própria. Consulte docs/r0 antes de planejar alterações.
 - Inspecione o commit e o estado local antes de editar. Preserve trabalho alheio. Confirme símbolos e contratos no código. Identifique propostas como tais.
 - Use uma branch por revisão e commits pequenos. Não faça merge experimental na principal sem aprovação. Não substitua checkpoints. Registre base, commit, artefatos e recuperação.
 - Preserve a campanha, a identidade visual, a exploração, a progressão e o motor de turnos. Mantenha o experimento isolado e desligável. Não altere o formato de save sem decisão específica.
