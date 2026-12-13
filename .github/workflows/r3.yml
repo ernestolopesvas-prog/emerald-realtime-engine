@@ -1,0 +1,31 @@
+name: R3 ARM and mGBA
+on:
+  push:
+    branches: [experiment/r3]
+  pull_request:
+    branches: [main, experiment/r3]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 15
+    steps:
+      - name: Debian dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git curl build-essential binutils-arm-none-eabi libmgba-dev imagemagick python3-pil
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build pinned compiler
+        run: |
+          git clone https://github.com/pret/agbcc.git /tmp/agbcc
+          cd /tmp/agbcc
+          git checkout --detach da598c1d918402c42c0c0d7128ba14567f3175e9
+          ./build.sh
+      - name: Probe both interfaces and replay R2
+        env:
+          AGBCC: /tmp/agbcc/agbcc
+        run: sh integration/ci.sh
