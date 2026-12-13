@@ -27,3 +27,16 @@ Para conferir as ferramentas auxiliares em um checkout completo da base auditada
 Guarde o bundle independente fora da sessão. Para restaurá-lo numa pasta nova, execute `git clone -b audit/r0.1 projeto-r0.1.bundle projeto`. Confira `git -C projeto tag` e `git -C projeto fsck --full`. Esse histórico começa com uma cópia dos oito arquivos da R0. Os identificadores originais ficam no registro de origem e no bundle incremental privado.
 
 O bundle incremental exige a base exata indicada em STATUS.md. Em um checkout dessa base, sem branches ou tags de auditoria conflitantes, use `git bundle verify /caminho/origem-r0.1.bundle` e depois `git fetch /caminho/origem-r0.1.bundle 'refs/heads/audit/*:refs/heads/audit/*' 'refs/tags/r0*:refs/tags/r0*'`. Confira os commits com `git log --oneline audit/r0.1 -3`. Não publique esse checkout. Para publicação use somente o clone independente.
+
+## Ilha Lume
+
+Use o mesmo AGBCC absoluto e as dependências da sonda, além de Python 3 com Pillow e ImageMagick (convert). Na raiz da branch experiment/r1, execute em Bash:
+
+```bash
+src=$PWD/arena
+out=$(mktemp -d)
+(cd "$out" && sh "$src/build.sh" lume.gba && sh "$src/check.sh" lume.gba)
+echo "$out"
+```
+
+A pasta contém lume.gba e as capturas menu.png, arena.png e diagonal.png. Abra a demonstração no mGBA com inicialização direta, sem BIOS externa. O cabeçalho omite o logotipo proprietário e não atende à verificação de um cartucho na BIOS original. Use A ou Start para entrar, direcional para mover, Select para reiniciar e B para sair.
