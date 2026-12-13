@@ -1,6 +1,6 @@
 # R0 • auditoria e homologação
 
-**Status em 13/12/2026 — parcial, sem homologação.** Objetivo de identificar a base, preparar ferramentas, avaliar o motor e estabelecer uma referência verificável antes de alterar comportamento.
+**Registro histórico da R0.** Consulte [STATUS.md](../../STATUS.md) para a situação atual e [SETUP.md](../../SETUP.md) para reprodução. Objetivo de identificar a base, preparar ferramentas, avaliar o motor e estabelecer uma referência verificável antes de alterar comportamento.
 
 ## Identificação e mudanças
 
@@ -38,7 +38,3 @@ keys=000 EWRAM=3ff
 ```
 
 A imagem mínima usa a inicialização do emulador sem BIOS externa. Não testa cabeçalho de cartucho físico, vídeo ou callbacks do jogo.
-
-## Pendências para homologar
-
-Receber os fontes do jogo fornecidos pelo responsável, conferir a revisão, registrar a compilação limpa sem alterações funcionais e verificar integridade real. Guardar logs e referência de memória. Validar inicialização antes de usar a imagem como referência. Divergência de versão exige repetir a auditoria das áreas afetadas. Aguardar homologação explícita antes da R1.
