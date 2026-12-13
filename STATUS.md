@@ -1,10 +1,11 @@
-# R4 • Integração real pendente
+# R4 • Integração real testada • 13/12/2026
 
-R3 homologada. Branch `experiment/r4` a partir de `projeto-r3` (`32afd2b`). Núcleo preservado.
+**Pronta para avaliação do diretor.** Branch `experiment/r4`, checkpoint `projeto-r4`, a partir da R3 homologada (`32afd2b`). [Reprodução privada, medições e limites](docs/r0/integracao-r4.md).
 
-- Aguardando a referência privada autorizada de Emerald EUA/Europa. Usar `python3 integration/private_base.py REFERENCIA --build COMPILACAO` localmente para exigir 16 MiB, SHA-1 esperado e igualdade integral antes de modificar o jogo.
-- A automação pública cobre pushes nas branches que contêm o workflow e pull requests. Usa dados sintéticos para o verificador, as sondas da R3 e regressões da R2. Não recebe a referência privada.
-- Ainda não validados o boot real, a entrada na arena, o movimento, o retorno à exploração, os encontros convencionais e os saves. Nenhuma homologação da R4.
+- A compilação limpa coincidiu byte a byte com a cópia autorizada. O núcleo da R2 roda dentro do Emerald. No menu Start, segure L + R e toque Select. Use o direcional para mover, A para atacar, Select para reiniciar e B para voltar ao menu. Outro B retoma a exploração.
+- No mGBA passaram 21 ciclos de arena, a leitura de saves nos dois sentidos e as batalhas convencionais de história, selvagem e treinador. A arena não altera a progressão.
+- O GitHub Actions cobre pushes em todas as branches com o workflow e pull requests. Valida o verificador com dados sintéticos, as interfaces ARM e a regressão da R2. O teste integral do jogo é local e privado.
+- Próxima decisão do diretor após avaliar a R4. R5 não iniciada.
 
 # R3 • Viabilidade e integração antecipada • 13/12/2026
 

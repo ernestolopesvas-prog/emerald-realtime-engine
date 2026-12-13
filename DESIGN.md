@@ -21,3 +21,7 @@ O duelo usa o mesmo ArenaStep e resolve a colisão de corpos 16 × 16 por eixo. 
 ## R3 • Prova de interface
 
 Manter o núcleo da R2 independente. Testar os tipos e entradas de pokeemerald numa cena simulada, sem trocar callbacks do jogo. Usar o driver do Lab como opção externa. Preservar a base auditada e o caminho clássico. Os [resultados e limites](docs/r3/README.md) fundamentam a decisão de não aplicar os patches externos.
+
+## R4 • Arena no menu de campo
+
+Usar o menu Start como ponto de entrada opcional. O jogo entrega a tela à arena depois do escurecimento e a reconstrói com CB2_ReturnToFieldWithOpenMenu. O duelo tem estado temporário e usa o núcleo da R2. Não transfere dano, experiência ou resultados para a equipe. A compilação limpa mantém o experimento desligado. O instalador atua apenas numa cópia descartável da base verificada. [Procedimento e limites](docs/r0/integracao-r4.md).
