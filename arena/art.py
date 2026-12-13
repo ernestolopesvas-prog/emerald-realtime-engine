@@ -109,7 +109,6 @@ for step in range(3):
             for row in frame[ty:ty+8]:
                 for x in range(tx, tx+8, 2):
                     tiles.append(inks.index(row[x]) | inks.index(row[x+1]) << 4)
-Path("hero.bin").write_bytes(tiles)
 
 glyphs = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ",
                   "25755 65656 34443 65556 74647 74644 34553 55755 72227 11152 55655 44447 57755 57775 75557 75744 75573 75655 74217 72222 55557 55552 55775 55255 55222 71247".split()))
@@ -142,8 +141,8 @@ for y, color in [(57, 21), (53, 20)]:
                 x, top = 123 + 5*k, y + 7*j
                 box((x, top, x+4, top+6), color)
 d.rounded_rectangle((68, 95, 171, 112), 8, 6)
-label(99, "A  ENTRAR", 2, 1)
-label(118, "SELECT REINICIA   B SAI", 1, 15)
+label(99, "A  DUELO", 2, 1)
+label(118, "L TREINO   SELECT RESET   B SAI", 1, 15)
 Path("title.bin").write_bytes(im.tobytes())
 
 
@@ -154,3 +153,78 @@ def gba(hexcode):
 
 Path("colors.bin").write_bytes(b"".join(gba(c) for c in palette).ljust(512, b"\0")
                               + b"".join(gba(palette[i]) for i in indices).ljust(32, b"\0"))
+
+# OBJ tile offsets are shared with the hardware adapter in demo.c.
+def pack(sprite):
+    w, h = sprite.size
+    for ty in range(0, h, 8):
+        for tx in range(0, w, 8):
+            for y in range(ty, ty+8):
+                for x in range(tx, tx+8, 2):
+                    tiles.append(sprite.getpixel((x, y)) | sprite.getpixel((x+1, y)) << 4)
+
+
+def canvas(w, h):
+    global d, box
+    sprite = Image.new("P", (w, h))
+    d = ImageDraw.Draw(sprite)
+    box = d.rectangle
+    return sprite
+
+
+for stride in [0, 1, -1]:
+    fox = canvas(16, 16)
+    for x, s in [(1, 1), (14, -1)]:
+        d.polygon([(x, 0), (x+6*s, 5), (x+s, 7)], 4, 1)
+        d.line((x+s, 3, x+2*s, 4), 2)
+    d.rounded_rectangle((2, 3, 13, 12), 4, 5, 1)
+    d.rectangle((3, 6, 12, 9), 1)
+    for x in (5, 10):
+        d.line((x, 7, x, 8), 2)
+        y = 14 + (stride if x == 5 else -stride)
+        d.rectangle((x-2, 12, x+1, y), 7, 1)
+    d.polygon([(2, 9), (7, 11), (13, 9), (11, 13), (4, 13)], 8, 1)
+    d.point((7, 12), 6)
+    pack(fox)
+
+for active in [False, True]:
+    ring = canvas(64, 64)
+    for i in range(0, 360, 30):
+        d.arc((2, 2, 62, 62), i, i+ (30 if active else 19), 1, 3)
+        d.arc((3, 3, 61, 61), i, i+ (30 if active else 19), 6 if active else 4, 2)
+        if active:
+            d.arc((7, 7, 57, 57), i, i+21, 2, 2)
+    if not active:
+        d.rectangle((30, 10, 34, 20), 1)
+        d.rectangle((31, 11, 33, 17), 6)
+        d.point((32, 19), 6)
+    pack(ring)
+
+for full in (False, True):
+    heart = canvas(16, 8)
+    d.rounded_rectangle((0, 0, 15, 7), 2, 1)
+    if full:
+        d.rectangle((1, 1, 14, 5), 5)
+        d.line((2, 1, 13, 1), 4)
+    pack(heart)
+
+for word in ["VITORIA", "DERROTA", "EMPATE"]:
+    panel = canvas(64, 32)
+    d.rounded_rectangle((0, 0, 63, 31), 6, 1, 3)
+    # label() is centered at x=120 on the full display.
+    temp = canvas(240, 32)
+    label(6, word, 2, 2)
+    label(21, "A  REPETIR", 1, 6)
+    text = temp.crop((88, 0, 152, 32))
+    for y in range(32):
+        for x in range(64):
+            ink = text.getpixel((x, y))
+            if ink:
+                panel.putpixel((x, y), ink)
+    pack(panel)
+
+assert len(tiles) == 252*32
+Path("hero.bin").write_bytes(tiles)
+with Path("colors.bin").open("ab") as out:
+    for bank in ([0, 24, 15, 6, 7, 4, 28, 2, 5, 25, 8], [28]*11):
+        out.write(b"".join(gba(palette[i]) for i in bank).ljust(32, b"\0"))
