@@ -1,3 +1,11 @@
+# R4 • Integração real pendente
+
+R3 homologada. Branch `experiment/r4` a partir de `projeto-r3` (`32afd2b`). Núcleo preservado.
+
+- Aguardando a referência privada autorizada de Emerald EUA/Europa. Usar `python3 integration/private_base.py REFERENCIA --build COMPILACAO` localmente para exigir 16 MiB, SHA-1 esperado e igualdade integral antes de modificar o jogo.
+- A automação pública cobre pushes nas branches que contêm o workflow e pull requests. Usa dados sintéticos para o verificador, as sondas da R3 e regressões da R2. Não recebe a referência privada.
+- Ainda não validados o boot real, a entrada na arena, o movimento, o retorno à exploração, os encontros convencionais e os saves. Nenhuma homologação da R4.
+
 # R3 • Viabilidade e integração antecipada • 13/12/2026
 
 **Interface validada em isolamento.** A R2 foi homologada pelo diretor. Partida de projeto-r2 (`0a4396e`), branch `experiment/r3`, checkpoint `projeto-r3`. [Decisões, fontes e testes](docs/r3/README.md).

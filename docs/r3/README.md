@@ -29,6 +29,6 @@ A recompilação local da R2 manteve o SHA-256 do checkpoint. A suíte passou em
 
 ## Reprodução
 
-Com as dependências da [R2](../../SETUP.md#ilha-lume), curl, Git e AGBCC absoluto na árvore de compilação com ginclude e libgcc.a, executar `sh integration/ci.sh`. O [workflow](../../.github/workflows/r3.yml) usa Debian trixie, acesso de leitura e arquivos temporários. Não instala o Lab nem publica artefatos. Os workflows externos verificam instalador/site ou contratos/empacotamento, sem validar o jogo completo.
+Com as dependências da [R2](../../SETUP.md#ilha-lume), curl, Git e AGBCC absoluto na árvore de compilação com ginclude e libgcc.a, executar `sh integration/ci.sh`. O [workflow](../../.github/workflows/arm.yml) usa Debian trixie, acesso de leitura e arquivos temporários. Não instala o Lab nem publica artefatos. Os workflows externos verificam instalador/site ou contratos/empacotamento, sem validar o jogo completo.
 
 Para repetir o teste opcional, definir LAB_RUNNER com o caminho absoluto do driver compilado. Na validação usamos o runner.c inalterado do Lab, mGBA `543a197582c30364584d773a974d7f991892fa43` compartilhado sem frontend SDL, SDL2 no driver, libpng dinâmica e `-D_DEFAULT_SOURCE` com C11 para PATH_MAX. A inicialização completa do Lab exige uma cópia compatível fornecida legalmente e compara a reconstrução antes dos patches. Essa etapa e a validação do SHA-1 integral não foram executadas.

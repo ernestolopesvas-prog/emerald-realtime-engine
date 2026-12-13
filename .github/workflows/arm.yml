@@ -1,9 +1,8 @@
-name: R3 ARM and mGBA
+name: ARM and mGBA regression
 on:
   push:
-    branches: [experiment/r3]
-  pull_request:
-    branches: [main, experiment/r3]
+    branches: ["**"]
+  pull_request: {}
 permissions:
   contents: read
 jobs:
@@ -19,6 +18,8 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Check integrity validator with synthetic inputs
+        run: python3 -B -m unittest discover -s integration -p test_private_base.py
       - name: Build pinned compiler
         run: |
           git clone https://github.com/pret/agbcc.git /tmp/agbcc

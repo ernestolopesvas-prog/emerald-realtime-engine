@@ -1,0 +1,11 @@
+# Material privado e saídas de emulação
+/private/
+*.[gG][bB][aA]
+*.[sS][aA][vV]
+*.srm
+*.state
+*.ss[0-9]*
+*.elf
+*.zip
+*.7z
+*.rar
