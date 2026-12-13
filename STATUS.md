@@ -1,18 +1,21 @@
-# R0.1 • 13/12/2026
+# R0.2 • 13/12/2026
 
-R0 parcialmente homologada. **R1 bloqueada** até homologação explícita. Sem mudança de comportamento. Leia [configuração e recuperação](SETUP.md) e [arquitetura](docs/r0/arquitetura.md).
+**Persistência remota pendente. R1 bloqueada.** A R0 foi homologada parcialmente. Leia [configuração e recuperação](SETUP.md) e [arquitetura](docs/r0/arquitetura.md).
 
 ## Próxima tarefa
 
-Conectar um repositório privado do diretor e preservar a branch independente audit/r0.1 e suas tags. Confirmar o destino e a autorização de escrita. Receber como anexo ZIP os fontes completos que o diretor tem autorização para fornecer, preferencialmente da revisão abaixo. Conferir a origem e a versão antes de validar a compilação limpa, a integridade e a inicialização. Registrar os resultados antes de pedir homologação.
+Conectar o GitHub no Codex com acesso de escrita a [ernestolopesvas-prog/emerald-realtime-engine](https://github.com/ernestolopesvas-prog/emerald-realtime-engine). O destino observado é público. Conferir novamente os refs do destino antes de publicar. Usar somente o histórico independente, branches audit/r0, audit/r0.1 e audit/r0.2 e tags projeto-r0, projeto-r0.1 e projeto-r0.2. Preservar eventuais commits remotos e não forçar a atualização.
 
-## Diagnóstico
+Após publicar, comparar os seis refs com git ls-remote, clonar audit/r0.2 em pasta nova, executar git fsck --full e conferir os commits e árvores das três revisões. Repetir o teste descrito em SETUP.md a partir desse clone. Registrar o resultado em novo commit sem mover tags. A validação da base do jogo continua pendente e separada desta verificação.
 
-- A base pública estava presente e seu HEAD remoto foi confirmado por git ls-remote. A documentação oficial prevê make e make compare sem ROM de entrada. Não foi identificada dependência ausente para as etapas exercitadas.
-- O limite para a reconstrução integral nesta sessão é a restrição de direitos autorais aplicável ao assistente sem material do jogo enviado pelo usuário. Apenas o pedido em texto foi anexado. Nenhum erro de compilação do jogo foi observado porque essa etapa não foi executada.
-- O único remoto do checkout auditado é pret/pokeemerald. O GitHub CLI informou autenticação inválida. Nenhum destino pessoal confirmado, push, PR ou merge.
+## Evidências da R0.2
 
-## Evidências da revisão
+- Checkpoint projeto-r0.1 preservado em 90470578f4ff4a1687c85c27de86449a7f2532ed. git fsck --full passou. O histórico independente contém apenas Markdown e fontes do teste em C, Assembly e shell. R0.2 altera somente este arquivo.
+- A API pública confirmou o repositório informado. git ls-remote não retornou referências. O clone HTTPS independente terminou com zero commits e zero arquivos versionados. Não havia conteúdo remoto para comparar ou testar.
+- O GitHub CLI recebeu HTTP 401. A simulação de push falhou por ausência de credencial utilizável. Permissão de escrita não verificada. O plugin GitHub estava ausente e o ambiente padrão sem repositórios vinculados. Nenhuma publicação realizada.
+- Teste complementar aprovado com os arquivos exportados de projeto-r0.1, fora do clone remoto. Em diretório novo, baixei binutils ARM e libmgba do Debian, conferi SHA-256 dos pacotes contra o índice, clonei agbcc na revisão de SETUP.md e recompilei com ambiente limpo. A sonda retornou 3ff, 3ef e 3ff e código zero. Usei ferramentas e bibliotecas de sistema do host, sem reutilizar artefatos de builds anteriores. Isto não valida a recuperação via GitHub.
+
+## Histórico da R0.1
 
 - Aprovados em diretórios novos o build e a instalação de agbcc e os 11 executáveis do alvo tools. A primeira cópia de teste omitiu include/constants/characters.h, necessário ao preproc. Repetição bem-sucedida com include presente. Versões no [relatório histórico](docs/r0/README.md).
 - A sonda independente compilou e passou no mGBA três vezes com o compilador reconstruído e uma com o anterior. EWRAM retornou 3ff, 3ef, 3ff em todas. O teste aceita AGBCC externo para sobreviver à mudança de diretório.
