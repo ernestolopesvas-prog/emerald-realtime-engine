@@ -1,6 +1,6 @@
 # R2 experimental • Ilha Lume • 13/12/2026
 
-**Duelo pronto para avaliação no mGBA.** Base projeto-r1 (`32e372c`), branch `experiment/r2`, tag `projeto-r2`. [Download](https://github.com/ernestolopesvas-prog/emerald-realtime-engine/releases/tag/projeto-r2) e [controles e reprodução](SETUP.md#ilha-lume).
+**Duelo pronto para avaliação no mGBA.** Base projeto-r1 (`32e372c`), branch `experiment/r2`, tag `projeto-r2`. [Versão e capturas](https://github.com/ernestolopesvas-prog/emerald-realtime-engine/releases/tag/projeto-r2) e [controles e reprodução](SETUP.md#ilha-lume).
 
 - Testes em C aprovados para bloqueio, deslizamento, fases, alcance de 30 px, dano único e empate. Movimento da R1 inalterado.
 - mGBA 0.10.5 aprovado em 18.059 quadros monitorados após aquecimento, sem perdas. Pico de 11.800 ciclos no trecho medido, última linha 169. Treino com oito direções, limites, 20 entradas e três repetições de 3.600 passos. No duelo, esquiva sem dano, derrota por inação, vitória com cinco acertos e 1 HP restante, além de 20 reinícios sob pressão. Textos finais corrigidos após inspeção das capturas.
