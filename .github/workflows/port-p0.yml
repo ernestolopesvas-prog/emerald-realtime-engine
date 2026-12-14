@@ -1,0 +1,35 @@
+name: P0 native
+on:
+  push:
+    branches: [experiment/port-p0]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Portable practice checks
+        run: sh port/p0/check.sh
+      - name: Native toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang gcc-multilib g++-multilib libpng-dev libsdl2-dev python3-yaml gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 mingw-w64-tools
+      - name: Prepare isolated native tree
+        run: |
+          git init -q "$RUNNER_TEMP/game"
+          git -C "$RUNNER_TEMP/game" fetch -q --depth 1 https://github.com/uehlbran/pokeemerald-expansion-native.git 8236144c4a6fe48304f3196a19a68809b5ab1772
+          git -C "$RUNNER_TEMP/game" checkout -q --detach FETCH_HEAD
+          python3 port/p0/install.py "$RUNNER_TEMP/game"
+      - name: Linux x64 build and private replays
+        run: |
+          make -C "$RUNNER_TEMP/game" -f Makefile.native -j4 native BITS=64 >"$RUNNER_TEMP/linux.log" 2>&1
+          python3 port/p0/run.py "$RUNNER_TEMP/game" "$RUNNER_TEMP/check"
+      - name: Windows x64 cross build
+        run: |
+          make -C "$RUNNER_TEMP/game" -f Makefile.native -j4 native TARGET_OS=windows BITS=64 >"$RUNNER_TEMP/win.log" 2>&1
+          file "$RUNNER_TEMP/game/build/native64-windows/pokeemerald-native.exe" | grep 'PE32+.*x86-64'
