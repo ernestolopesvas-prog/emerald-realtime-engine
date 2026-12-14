@@ -15,6 +15,7 @@ parser.add_argument("base", type=Path, help="clean .gba with adjacent .elf")
 parser.add_argument("experiment", type=Path, help="R4 .gba with adjacent .elf")
 parser.add_argument("runner", type=Path)
 parser.add_argument("--captures", type=Path)
+parser.add_argument("--r5", action="store_true", help="also exercise the opt-in Route 101 encounter")
 args = parser.parse_args()
 if not __debug__:
     sys.exit("Run without -O")
@@ -231,3 +232,8 @@ with tempfile.TemporaryDirectory() as folder:
         assert g.read("gBattleOutcome", 1) == b"\1"
         g.snap("route103")
         print("OK trainer battle and return")
+
+    if args.r5:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "r5"))
+        from encounter import check_wild
+        check_wild(game, args, new)
