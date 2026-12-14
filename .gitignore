@@ -9,3 +9,6 @@
 *.zip
 *.7z
 *.rar
+
+# Cache do Python
+__pycache__/
