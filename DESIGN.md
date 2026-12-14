@@ -25,3 +25,7 @@ Manter o núcleo da R2 independente. Testar os tipos e entradas de pokeemerald n
 ## R4 • Arena no menu de campo
 
 Usar o menu Start como ponto de entrada opcional. O jogo entrega a tela à arena depois do escurecimento e a reconstrói com CB2_ReturnToFieldWithOpenMenu. O duelo tem estado temporário e usa o núcleo da R2. Não transfere dano, experiência ou resultados para a equipe. A compilação limpa mantém o experimento desligado. O instalador atua apenas numa cópia descartável da base verificada. [Procedimento e limites](docs/r0/integracao-r4.md).
+
+## R5 • Encontro selvagem opcional
+
+Oferecer o duelo somente no fim da abertura de uma batalha simples elegível na Rota 101, com Select pressionado. A R2 decide movimento, esquiva e contato. A R5 consome PP na entrada em preparação e usa os combatentes ativos do Emerald para calcular dano e atualizar a equipe. Em contatos simultâneos, o golpe do jogador tem prioridade e um rival já derrotado não contra-ataca. A saída por B preserva o custo das ações. O desmaio encerra o controle em tempo real antes de chamar o fluxo original de experiência e fim de batalha. [Escopo e verificação](docs/r0/encontro-r5.md).

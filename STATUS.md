@@ -1,3 +1,12 @@
+# R5 • Primeiro encontro selvagem em tempo real • 14/12/2026
+
+**Pronta para avaliação do diretor.** Branch `experiment/r5`, checkpoint `projeto-r5`, derivada de `projeto-r4` (`56d48fa`) homologada. [Controles, compatibilidade, reprodução e limites](docs/r0/encontro-r5.md).
+
+- Rota 101. Segure Select durante a abertura de um encontro compatível. Direcional move, A ataca e B continua por turnos. A arena da R4 segue disponível no menu Start.
+- Emerald Lab e mGBA confirmaram a vitória de Torchic contra Poochyena, três gastos de PP, 23 pontos de experiência uma única vez e retorno à exploração. A base limpa releu os valores no save. Derrota sem experiência, esquiva prolongada, transição para turnos e regressão da R4 aprovadas.
+- A rotina de combate usa os sprites, atributos e fluxo de recompensa do Emerald. Apenas cinco golpes compatíveis. Testes integrais e pacote de avaliação privados. O CI público continua cobrindo o verificador, as interfaces ARM e a R2.
+- Próxima decisão do diretor após avaliar a R5. R6 não iniciada.
+
 # R4 • Integração real testada • 13/12/2026
 
 **Pronta para avaliação do diretor.** Branch `experiment/r4`, checkpoint `projeto-r4`, a partir da R3 homologada (`32afd2b`). [Reprodução privada, medições e limites](docs/r0/integracao-r4.md).
