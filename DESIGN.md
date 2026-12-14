@@ -29,3 +29,7 @@ Usar o menu Start como ponto de entrada opcional. O jogo entrega a tela à arena
 ## R5 • Encontro selvagem opcional
 
 Oferecer o duelo somente no fim da abertura de uma batalha simples elegível na Rota 101, com Select pressionado. A R2 decide movimento, esquiva e contato. A R5 consome PP na entrada em preparação e usa os combatentes ativos do Emerald para calcular dano e atualizar a equipe. Em contatos simultâneos, o golpe do jogador tem prioridade e um rival já derrotado não contra-ataca. A saída por B preserva o custo das ações. O desmaio encerra o controle em tempo real antes de chamar o fluxo original de experiência e fim de batalha. [Escopo e verificação](docs/r0/encontro-r5.md).
+
+## P0 • Portabilidade em investigação
+
+A versão GBA segue como referência. A prova isolada usa a camada x64 de uehlbran sobre Expansion 1.17.2. O núcleo de movimento e contato é o da R2, compilado sem alterações. O treino mantém PP local e entrega o resultado da batalha ao jogo por turnos. A apresentação da cena ainda depende de sprites e janelas do jogo. Um adaptador futuro precisaria traduzir comandos, poses e resultados de forma independente da plataforma, preservando uma única autoridade para HP, PP e experiência. Sem decisão de migração. [Comparação, medições e riscos](docs/portabilidade/P0.md).

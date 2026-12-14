@@ -1,3 +1,12 @@
+# P0 • Prova de portabilidade nativa • 14/12/2026
+
+**Recomendação C — investigar antes de decidir.** Branch `experiment/port-p0`, checkpoint `projeto-p0`, a partir de `projeto-r5` (`7b63a40`). [Evidências, reprodução, estimativa e limites](docs/portabilidade/P0.md).
+
+- Linux x64 nativo e PE Windows x64 via Wine concluíram abertura, exploração, diálogos, treino de contato, batalha por turnos, save, reinício e Continue. O treino usa o núcleo da R2 e não grava dano ou PP. As duas versões carregaram os saves nativos uma da outra.
+- A base é Expansion 1.17.2. A compatibilidade de campanha com a base original é parcial e saves GBA não são suportados. A P0 não reproduz a recompensa da R5 em tempo real.
+- Abertura do PE sob Wine em janela virtual de 960 × 640 com média de 59,44 FPS e pico de 237,1 MiB no processo. Windows físico e o computador do diretor não foram testados.
+- A homologação da R5 continua independente. O GBA permanece preservado. Próxima decisão do diretor sobre investigação complementar. P1 e R6 não iniciadas.
+
 # R5 • Primeiro encontro selvagem em tempo real • 14/12/2026
 
 **Pronta para avaliação do diretor.** Branch `experiment/r5`, checkpoint `projeto-r5`, derivada de `projeto-r4` (`56d48fa`) homologada. [Controles, compatibilidade, reprodução e limites](docs/r0/encontro-r5.md).
